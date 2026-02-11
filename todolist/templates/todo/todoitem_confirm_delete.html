@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<p>Are you sure you want to delete the item: <strong>{{ object.title }}</strong> from {{ todo_list.title }}?</p>
+<form method="post">
+    {% csrf_token %}
+    <input type="submit" value="Confirm Delete">
+</form>
+<a href="{% url 'list' todo_list.id %}">Cancel</a>
+{% endblock %}

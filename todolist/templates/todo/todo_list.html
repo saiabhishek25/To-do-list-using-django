@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{{ todo_list.title }}</h2>
+<ul>
+    {% for item in object_list %}
+    <li>
+        {{ item.title }}
+        {% if item.due_date %}
+        <span>(Due: {{ item.due_date }})</span>
+        {% endif %}
+        <a href="{% url 'item-update' todo_list.id item.id %}">Edit</a>
+        <a href="{% url 'item-delete' todo_list.id item.id %}">Delete</a>
+    </li>
+    {% empty %}
+    <li>No items in this list.</li>
+    {% endfor %}
+</ul>
+<p><a href="{% url 'item-add' todo_list.id %}">Add a new item</a></p>
+<p><a href="{% url 'index' %}">Back to all lists</a></p>
+{% endblock %}

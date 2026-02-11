@@ -1,0 +1,52 @@
+body {
+    font-family: sans-serif;
+    margin: 2rem;
+    background-color: #fff;
+    color: #333;
+}
+
+h1,
+h2,
+h3 {
+    color: #000;
+}
+
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 5px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+td,
+th {
+    padding: 8px;
+    text-align: left;
+}
+
+input[type="text"],
+input[type="password"],
+textarea {
+    padding: 5px;
+    margin: 5px 0;
+}
+
+input[type="submit"] {
+    padding: 5px 10px;
+    cursor: pointer;
+}
