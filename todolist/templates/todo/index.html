@@ -1,16 +1,27 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>Django To-Do List</h2>
-<ul>
+<div class="list-header">
+    <h2>Your To-Do Lists</h2>
+    <a href="{% url 'list-add' %}" class="btn-primary">New List</a>
+</div>
+
+<ul class="todo-lists">
     {% for list in object_list %}
-    <li>
-        <a href="{% url 'list' list.id %}">{{ list.title }}</a>
-        <a href="{% url 'list-delete' list.id %}">(Delete)</a>
+    <li class="list-item">
+        <a href="{% url 'list' list.id %}" class="list-title">
+            {{ list.title }}
+        </a>
+        <div class="list-actions">
+            <a href="{% url 'list-delete' list.id %}" class="btn-icon delete" title="Delete List">
+                Delete
+            </a>
+        </div>
     </li>
     {% empty %}
-    <li>No lists yet.</li>
+    <li class="empty-state">
+        <p>No lists yet. Create one to get started!</p>
+    </li>
     {% endfor %}
 </ul>
-<p><a href="{% url 'list-add' %}">Create a new To-Do List</a></p>
 {% endblock %}

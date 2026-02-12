@@ -1,10 +1,16 @@
 {% extends "base.html" %}
 
 {% block content %}
-<p>Are you sure you want to delete the item: <strong>{{ object.title }}</strong> from {{ todo_list.title }}?</p>
-<form method="post">
-    {% csrf_token %}
-    <input type="submit" value="Confirm Delete">
-</form>
-<a href="{% url 'list' todo_list.id %}">Cancel</a>
+<div class="auth-form" style="border-color: #F56565;">
+    <h3 style="color: #E53E3E; margin-bottom: 1rem;"><i class="fas fa-exclamation-triangle"></i> Delete Item?</h3>
+    <p>Are you sure you want to delete the item: <strong>{{ object.title }}</strong> from {{ todo_list.title }}?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions" style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+            <button type="submit" class="btn-danger" style="flex: 1;">Confirm Delete</button>
+            <a href="{% url 'list' todo_list.id %}" class="btn-secondary" style="text-align: center;">Cancel</a>
+        </div>
+    </form>
+</div>
 {% endblock %}

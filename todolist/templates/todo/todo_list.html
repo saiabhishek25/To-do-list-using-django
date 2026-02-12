@@ -1,21 +1,39 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>{{ todo_list.title }}</h2>
-<ul>
+<div class="list-header">
+    <h2>{{ todo_list.title }}</h2>
+    <div class="header-actions">
+        <a href="{% url 'index' %}" class="btn-secondary">Back</a>
+        <a href="{% url 'item-add' todo_list.id %}" class="btn-primary">Add Item</a>
+    </div>
+</div>
+
+<ul class="todo-items">
     {% for item in object_list %}
-    <li>
-        {{ item.title }}
-        {% if item.due_date %}
-        <span>(Due: {{ item.due_date }})</span>
-        {% endif %}
-        <a href="{% url 'item-update' todo_list.id item.id %}">Edit</a>
-        <a href="{% url 'item-delete' todo_list.id item.id %}">Delete</a>
+    <li class="item-card">
+        <div class="item-content">
+            <span class="item-title">{{ item.title }}</span>
+            {% if item.due_date %}
+            <span class="item-due-date">{{ item.due_date }}</span>
+            {% endif %}
+            {% if item.description %}
+            <p class="item-description">{{ item.description }}</p>
+            {% endif %}
+        </div>
+        <div class="item-actions">
+            <a href="{% url 'item-update' todo_list.id item.id %}" class="btn-icon edit" title="Edit Item">
+                Edit
+            </a>
+            <a href="{% url 'item-delete' todo_list.id item.id %}" class="btn-icon delete" title="Delete Item">
+                Delete
+            </a>
+        </div>
     </li>
     {% empty %}
-    <li>No items in this list.</li>
+    <li class="empty-state">
+        <p>No items in this list yet.</p>
+    </li>
     {% endfor %}
 </ul>
-<p><a href="{% url 'item-add' todo_list.id %}">Add a new item</a></p>
-<p><a href="{% url 'index' %}">Back to all lists</a></p>
 {% endblock %}

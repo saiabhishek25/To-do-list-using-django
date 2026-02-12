@@ -1,13 +1,17 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h3>Create a new To-Do List</h3>
-<form method="post">
-    {% csrf_token %}
-    <table>
-        {{ form.as_table }}
-    </table>
-    <input type="submit" value="Create List">
-</form>
-<p><a href="{% url 'index' %}">Cancel</a></p>
+<div class="auth-form">
+    <h3>Create a new To-Do List</h3>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            {{ form.as_p }}
+        </div>
+        <div class="form-actions" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+            <button type="submit" class="btn-primary" style="flex: 1;">Create List</button>
+            <a href="{% url 'index' %}" class="btn-secondary" style="text-align: center;">Cancel</a>
+        </div>
+    </form>
+</div>
 {% endblock %}
